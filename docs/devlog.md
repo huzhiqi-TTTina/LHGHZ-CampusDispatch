@@ -77,10 +77,58 @@
 
 ## 本次更新内容
 
-### 创建前端框架
+### 创建前端组件
 - （1）TypeScript：本程序主所用语言
 - （2）Vue Router：后续网页切换的导航
 - （3）Pinia：全局状态仓库的储存
 - （4）ESLint：代码检查器
 - （5）Prettier：代码格式优化工具
 - （6）Three.js：建模渲染工具
+
+# 何202611302342
+
+- 路径:.\frontend\
+
+### 创建前端框架
+
+- frontend/
+- ├── index.html                     Vite 入口 HTML
+- ├── vite.config.ts                 别名 @ → ./src
+- ├── tsconfig.json                  项目引用
+- ├── tsconfig.app.json              应用编译配置（noUncheckedIndexedAccess: true）
+- ├── tsconfig.node.json             构建脚本配置
+- ├── eslint.config.ts               ESLint（vue + typescript + oxlint）
+- ├── .oxlintrc.json                 oxlint（比 ESLint 快的预检）
+- ├── .editorconfig                  2 空格 / LF / 行宽 100
+- ├── env.d.ts                       Vue SFC 类型声明
+- │
+- ├── public/                        静态资源，原样拷贝
+- │   ├── favicon.ico
+- │   └── models/grass_field/
+- │       └── textures/
+- │           └── grassland_texture.png
+- │
+- └── src/
+-     ├── main.ts                    应用入口：createApp → Pinia → Router → mount
+-     ├── App.vue                    根组件：全局 reset + <RouterView />
+-     │
+-     ├── router/
+-     │   └── index.ts               路由表（目前只有 1 条：'/' → SceneView）
+-     │
+-     ├── views/
+-     │   └── SceneView.vue          页面骨架：定位容器 + ready 状态
+-     │
+-     ├── components/
+-     │   └── SceneCanvas.vue        唯一的 three.js 容器（场景/相机/渲染器/循环）
+-     │
+-     ├── three/                     纯 TypeScript，零 Vue 依赖
+-     │   ├── types.ts               SceneLayer 契约
+-     │   ├── palette.ts             尺度与参数的唯一真相源
+-     │   ├── ground.ts              createGround() → SceneLayer
+-     │   └── sky.ts                 createSky()    → SceneLayer
+-     │
+-     └── stores/
+-         └── counter.ts             脚手架示例，可删
+
+- 本次更新主要是创建了基本操作、天空、地面以及画面的视觉优化，同时将前端框架优化得更容易理解和操作
+- 接下来的操作就是理解并尝试应用、优化路网、创建更多建筑等
