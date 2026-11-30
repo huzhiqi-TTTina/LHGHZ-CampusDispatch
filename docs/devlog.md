@@ -85,6 +85,236 @@
 - （5）Prettier：代码格式优化工具
 - （6）Three.js：建模渲染工具
 
+# 胡202611292112
+# 2026-11-29 · 
+
+## 一、为什么建这三个文件
+
+如果要直接拿 `roadnet.json` 去算，后来发现不行——那只是一串文字，程序没法"查 0 号点的邻居"。
+
+所以要先翻译一层：
+
+```
+roadnet.json（文字）
+   ↓ 读进来变成对象
+Node / Edge（一个点、一条路）
+   ↓ 装进一个能快速查的表
+Graph（能问"这个点能去哪"）
+   ↓ 交给
+Dijkstra（算最短路）
+```
+
+**这三个文件就是"从文字到能算"的中间层。**
+
+`Node` 和 `Edge` 很简单，只是装数据：点有 id、x、y；边有 from、to、dist、time。真正干活的是 `Graph`。
+
+---
+
+## 二、`Graph` 的第一行：建了一张什么表
+
+```java
+private final Map<Integer, List<Edge>> adj = new HashMap<>();
+```
+
+**这一行只做一件事：造一个空柜子。**
+
+```
+adj = { }        ← 空的，什么都没有
+```
+
+**`Map<Integer, List<Edge>>` 的意思是：**
+
+- **标签**是整数（节点 id）
+- **抽屉里**装的是 `List<Edge>`（一堆边）
+
+**`List<Edge>` 是什么**：一个清单，可以装好几条边。
+
+```
+[ 0→1, 0→2 ]      ← 这就是一个 List<Edge>，装了两条边
+```
+
+**为什么要用清单**：因为一个点可能连着好几条路，0 号点就有"往右"和"往下"两条。
+
+所以整张表长这样：
+
+```
+        adj
+        ┌──────────────────────────┐
+        │ 0 │ [ 0→1,  0→2 ]        │
+        │ 1 │ [ 1→0,  1→3 ]        │
+        │ 2 │ [ 2→3,  2→0 ]        │
+        │ 3 │ [ 3→2,  3→1 ]        │
+        └──────────────────────────┘
+          ↑         ↑
+       节点 id   从这个点出发的边
+```
+
+**`final` 在这里不是"内容不能改"。** 它只锁住"`adj` 永远指向这个 Map"
+，
+---
+
+## 三、加边：一条无向边，产出两条有向边
+
+```java
+public void addUndirectedEdge(int from, int to, int dist, int time) {
+    adj.computeIfAbsent(from, k -> new ArrayList<>())
+       .add(new Edge(from, to, dist, time));
+
+    adj.computeIfAbsent(to, k -> new ArrayList<>())
+       .add(new Edge(to, from, dist, time));
+}
+```
+
+**这里的关键是：每次只调用一次 `addUndirectedEdge`，但 `adj` 里会多出两条边。**
+
+调用：
+
+```java
+g.addUndirectedEdge(0, 1, 12, 10);
+```
+
+实际产出：
+
+```
+adj[0] 里加了一条  0→1
+adj[1] 里加了一条  1→0
+```
+
+**JSON 里只存了一条 `{from:0, to:1}`，那叫"无向边"。但 `adj` 里必须存两条有向边，否则从 1 号点出发就永远走不到 0 号点。**
+
+**所以"无向"不是 `Edge` 的属性，是 `Graph` 加边时加两次造出来的效果。**
+
+看它一点点长起来：
+
+| 调用 | 调用后 `adj` |
+|---|---|
+| `new Graph()` | `{ }` |
+| `(0,1,12,10)` | `{0:[0→1], 1:[1→0]}` |
+| `(2,3,12,10)` | `{0:[0→1], 1:[1→0], 2:[2→3], 3:[3→2]}` |
+| `(0,2,12,10)` | `{0:[0→1, 0→2], 1:[1→0], 2:[2→3, 2→0], 3:[3→2]}` |
+| `(1,3,12,10)` | `{0:[0→1, 0→2], 1:[1→0, 1→3], 2:[2→3, 2→0], 3:[3→2, 3→1]}` |
+
+### `computeIfAbsent` 
+
+```java
+adj.computeIfAbsent(from, k -> new ArrayList<>())
+```
+
+**读作：如果柜子里没有 `from` 这个抽屉，就建一个空的；有的话就用现成的。然后把这个抽屉给我。**
+
+**为什么要判断"有没有"**：0 号点第一次出现时要新建抽屉，第二次（加第二条边时）就不能再新建——**新建会把刚才那张纸冲掉**。
+
+---
+
+## 四、查邻居：`neighbors`
+
+```java
+public List<Edge> neighbors(int nodeId) {
+    return adj.getOrDefault(nodeId, Collections.emptyList());
+}
+```
+
+**作用：给它一个节点编号，它返回"从这个点出发的所有边"。**
+
+```java
+g.neighbors(0)    →  [ 0→1, 0→2 ]
+g.neighbors(3)    →  [ 3→2, 3→1 ]
+```
+
+**`nodeId` 就是传一个整数编号**，`neighbors(0)` 里的 0 就是它。
+
+**`getOrDefault` 的意思**：有就返回那个清单，没有就返回一个空清单。
+
+**为什么不直接 `adj.get()`**：查一个不存在的点（比如 99）会返回 `null`，调用方一 `for` 就空指针崩了。返回空清单，`for` 跑 0 次，不崩。
+
+```java
+g.neighbors(99)   →  [ ]      ← 不报错，空清单
+```
+
+---
+
+## 五、拿全部节点：`allNodes`
+
+```java
+public Set<Integer> allNodes() {
+    return adj.keySet();
+}
+```
+
+**`keySet()` 是 Map 的方法，返回所有"标签"。**
+
+```
+adj = {0: [...], 1: [...], 2: [...], 3: [...]}
+        ↓ keySet()
+      {0, 1, 2, 3}
+```
+
+**为什么需要它**：Dijkstra 一开始要把"所有点的距离"初始化成无穷大，得先知道有哪些点。
+
+**返回的是 `Set` 不是 `List`**，因为标签不会重复。
+
+---
+
+## 六、检查用：`directedEdgeCount`
+
+```java
+public int directedEdgeCount() {
+    int n = 0;
+    for (List<Edge> list : adj.values()) n += list.size();
+    return n;
+}
+```
+
+**自检，用来验证"加边逻辑有没有错"。**
+
+它在数：**`adj` 里一共有多少条有向边。**
+
+```
+adj = {
+  0 → [0→1, 0→2]          2 条
+  1 → [1→0, 1→3]          2 条
+  2 → [2→3, 2→0]          2 条
+  3 → [3→2, 3→1]          2 条
+}
+                           合计 8
+```
+
+**判断标准**：
+
+| 情况 | 说明 |
+|---|---|
+| 4 条无向边 → 8 | ✅ 对 |
+| 4 条无向边 → 4 | ❌ 只加了单向 |
+| 4 条无向边 → 12 | ❌ 加重复了 |
+
+**`adj.values()` 返回的是所有抽屉（每个抽屉是一个 `List<Edge>`），`list.size()` 数这个抽屉里有几张纸。**
+
+---
+
+## 七、跑完的结果
+
+2×2 的小地图：
+
+```
+0 ──── 1
+│      │
+2 ──── 3
+```
+
+```java
+System.out.println(g.neighbors(0));
+System.out.println(g.neighbors(99));
+System.out.println(g.allNodes());
+System.out.println(g.directedEdgeCount());
+```
+
+```
+[0→1 (dist=12, time=10), 0→2 (dist=12, time=10)]
+[]
+[0, 1, 2, 3]
+8
+```
+
 # 何202611302342
 
 - 路径:.\frontend\
