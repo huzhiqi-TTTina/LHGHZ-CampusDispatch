@@ -363,6 +363,84 @@ System.out.println(g.directedEdgeCount());
 - 本次更新主要是创建了基本操作、天空、地面以及画面的视觉优化，同时将前端框架优化得更容易理解和操作
 - 接下来的操作就是理解并尝试应用、优化路网、创建更多建筑等
 
-# 胡20262155
+# 胡202612052155
 关于d算法的实现：此处代码讲解略，此部分数据结构等课程已经讲过，这里用java实现，第二个方法是从点找距离
 另外main函数也做了测试补充
+# 胡20261202147
+# 2026-12-02 · 模型层 11 个类
+
+## 输入侧
+
+### `Settings` 全局参数
+
+- `serviceTime`：每次停靠花几分钟（一个订单有两次停靠：取件、送件）
+- `batteryRange`：满电能跑多少距离，用来算耗电
+
+### `Station` 充电桩
+
+- `id`：桩的编号
+- `node`：桩在哪个节点上
+
+### `Vehicle` 一台车
+
+- `id`：车辆编号
+- `startNode`：0:00 时停在哪，路线的起点
+- `capacity`：最大载重
+- `battery`：出发电量百分比
+
+### `Task` 一个订单
+
+- `id`：订单编号
+- `pickup`：取件节点
+- `delivery`：送件节点
+- `weight`：重量，占用车的载重
+- `due`：最晚送达时间（分钟）
+
+### `Network` 路网
+
+- `nodes`：所有点
+- `edges`：所有边
+
+### `Problem` 一整道题
+
+- `settings`：全局参数
+- `network`：路网
+- `vehicles`：所有车
+- `tasks`：所有订单
+- `stations`：所有充电桩
+
+---
+
+## 输出侧
+
+### `Action` 停站动作（枚举）
+
+- `PICKUP`：取件
+- `DELIVERY`：送件
+- `CHARGE`：充电（预留，这版不用）
+
+### `Stop` 一个停靠点
+
+- `seq`：第几站，从 1 开始，必须连续
+- `node`：停在哪个节点
+- `action`：取件 / 送件 / 充电
+- `taskId`：对应哪个订单；充电时为 null
+- `arrive`：计划到达时刻（分钟）
+
+### `Route` 一台车的路线
+
+- `vehicleId`：属于哪台车
+- `stops`：要停的每一站，按顺序
+- `totalDistance`：这台车总共跑多远
+
+### `Metrics` 统计指标
+
+- `totalDistance`：所有车加起来的总里程
+- `lateCount`：超时订单数
+- `solveTimeMs`：求解耗时（毫秒）
+
+### `Solution` 整份答案
+
+- `feasible`：有没有解；false 时 routes 为空
+- `routes`：每台车一条路线
+- `metrics`：统计指标
