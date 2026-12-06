@@ -444,3 +444,32 @@ System.out.println(g.directedEdgeCount());
 - `feasible`：有没有解；false 时 routes 为空
 - `routes`：每台车一条路线
 - `metrics`：统计指标
+
+# 胡202612061700
+## 三、RouteResult：五个字段
+
+| 字段 | 意义 |
+|---|---|
+| `arrivals` | 每站的到达时刻，下标 i 对应 stops.get(i) |
+| `totalDistance` | 这条路线总距离 |
+| `lateCount` | 超时的订单数 |
+| `remainingBattery` | 跑完剩余电量（%） |
+| `feasible` | 有没有超载 / 电量够不够 |
+
+## 四、RouteEvaluator：输入输出
+
+**构造时传三样：**
+
+| 参数 | 用途 |
+|---|---|
+| `DistanceMatrix` | 查任意两点距离（O(1)） |
+| `Settings` | `serviceTime`（停站耗时）、`batteryRange`（续航） |
+| `List<Task>` | 订单列表，**内部转成 `Map<Integer,Task>` 做索引** |
+
+**`evaluate` 时传三样：**
+
+| 参数 | 用途 |
+|---|---|
+| `List<Stop>` | 路线上要停的每一站（`arrive` 字段这里忽略） |
+| `startTime` | 出发时刻（分钟） |
+| `Vehicle` | 起点、载重上限、初始电量 |
