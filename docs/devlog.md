@@ -456,7 +456,7 @@ System.out.println(g.directedEdgeCount());
 | `remainingBattery` | 跑完剩余电量（%） |
 | `feasible` | 有没有超载 / 电量够不够 |
 
-## 四、RouteEvaluator：输入输出
+## 四、RouteEvaluator：输入输出（作用是每次对比挑选的时候可以模拟走加入表格来比较）
 
 **构造时传三样：**
 
