@@ -479,3 +479,6 @@ System.out.println(g.directedEdgeCount());
 
 # 胡202612081034
 ## 因为算法部分的jar依赖json，需要修改子部分的pom
+
+# 胡202610082127
+## 本部分的目的是和前端打通，作为独立的jar包，此部分即为需要依赖json的，此处是json转java，
