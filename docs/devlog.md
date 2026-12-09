@@ -482,3 +482,6 @@ System.out.println(g.directedEdgeCount());
 
 # 胡202610082127
 ## 本部分的目的是和前端打通，作为独立的jar包，此部分即为需要依赖json的，此处是json转java，
+
+# 胡202612091153
+## 上传java转json的，即把算法部分的结果包装成接送（此处也需要json的pom依赖）
