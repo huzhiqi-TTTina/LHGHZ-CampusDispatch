@@ -8,10 +8,15 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { DERIVED, WORLD, SUN } from '@/three/palette'
 //导入地面
 import { createGround } from '@/three/ground';
+//导入路网
+import { createRoad } from '@/three/road';
 //导入天空
 import { createSky } from '@/three/sky';
 //导入场景加载器
 import type { SceneLayer } from '@/three/types';
+//导入路网结构
+import type { RoadNet } from '@/types/roadnet';
+
 
 const props = withDefaults(
     defineProps<{
@@ -19,6 +24,7 @@ const props = withDefaults(
         groundLength?: number;
         textureUrl?: string;
         tileSize?: number;
+        roadnet: RoadNet;
     }>(),
     {
         groundWidth: WORLD.GROUND_W,
@@ -99,6 +105,7 @@ onMounted(() => {
             textureUrl: props.textureUrl,
             tileSize: props.tileSize,
         }),
+        createRoad(props.roadnet),
         createSky(camera, {
             size: DERIVED.SKY_SIZE,
             elevation: SUN.ELEVATION,

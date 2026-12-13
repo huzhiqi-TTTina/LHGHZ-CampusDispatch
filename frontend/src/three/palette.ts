@@ -22,7 +22,7 @@ export const SUN = {
 export const DERIVED = {
     CAM_FOV: 45,
     //近裁剪
-    CAM_NEAR: 0.1,
+    CAM_NEAR: 1,
     //远裁剪
     CAM_FAR: WORLD.GROUND_W * 4,
     //控制器最大距离
@@ -31,4 +31,11 @@ export const DERIVED = {
     MIN_DIST: 5,
     //天空大小
     SKY_SIZE: WORLD.GROUND_W * 0.1,
+}as const;
+
+export const ROAD = {
+    Y: 0.5,
+    JUNCTION_R: 4,
+    WIDTH_SCALE: 1,
+    COLOR: 0x4a4f55
 }as const;

@@ -485,3 +485,36 @@ System.out.println(g.directedEdgeCount());
 
 # 胡202612091153
 ## 上传java转json的，即把算法部分的结果包装成接送（此处也需要json的pom依赖）
+
+# 何202612131447
+## 路网更新
+LHGHZ-CampusDispatch/
+├─ roadnet.json                     路网数据（72 节点 / 83 边）
+│
+└─ frontend/
+   ├─ data/
+   │  └─ campus.svg                 道路描图源文件
+   │
+   ├─ tools/
+   │  └─ connect-roadnet.mjs        SVG转roadnet.json生成器
+   │
+   ├─ public/
+   │  ├─ roadnet.json               给浏览器fetch的路网数据
+   │
+   │
+   └─ src/
+      ├─ types/
+      │  └─ roadnet.ts              路网数据类型定义
+      │
+      ├─ api/
+      │  └─ load.ts                 加载并校验路网数据
+      │
+      ├─ three/
+      │  ├─ road.ts                 路网图层，把数据画成路面
+      │  └─ palette.ts              新增路网参数（高度/宽度/颜色）
+      │
+      ├─ components/
+      │  └─ SceneCanvas.vue         接收路网数据，挂上路网图层
+      │
+      └─ views/
+         └─ SceneView.vue           添加了加载中 / 失败 / 成功三种状态
