@@ -91,5 +91,55 @@
     "lateCount": 2,         // 超过 due 才送达的订单数
     "solveTimeMs": 180      // 算这一题花了多少毫秒
   }
+
+---
+
+## 三、roadnet.json（前端校园路网）
+
+> 这是前端手绘校园道路生成的展示用路网。
+> 它和 `problem.json` 里的 `network` **不是同一张图**，算法不要混用。
+
+```json
+{
+  "network": {
+    "nodes": [ { "id": 0, "x": 0, "y": -647 } ],
+    "edges": [
+      { "id": "path1#1", "from": 0, "to": 1,
+        "dist": 58, "time": 48, "width": 8,
+        "geometry": [[0, -647], [0, -589]] }
+    ]
+  },
+  "stations": []
 }
+```
+
+| 字段 | 说明 |
+|---|---|
+| `network.nodes[].id/x/y` | 节点编号、平面坐标（单位：米，坐标可为负） |
+| `network.edges[].id` | 边的稳定编号（如 `path1#1`），回放要用 |
+| `network.edges[].from/to` | 两端节点 |
+| `network.edges[].dist` | 距离（米） |
+| `network.edges[].time` | 行驶时间（秒） |
+| `network.edges[].width` | 道路宽度（画图用） |
+| `network.edges[].geometry` | 道路中心线折线点，`[[x,y], ...]`（画图用） |
+| `stations` | 充电桩，目前为空 |
+
+**无向边：只存一条，两个方向都通。**
+
+**和 problem.json 的 network 的区别：**
+- `problem.json` 里是 50 个点的**网格**，单位是"格 / 分钟"
+- 这里 72 个点的**校园图**，单位是"米 / 秒"（按 1.2 m/s 算的）
+- 算法现在只用 `problem.json` 里的网格
+
+---
+
+## 四、两套图并存
+
+| 文件 | 谁用 | 内容 |
+|---|---|---|
+| `problem.json` 里的 `network` | 算法 | 50 点网格，格/分钟 |
+| 根目录 `roadnet.json` | 前端渲染 | 72 点校园，米/秒 |
+| `frontend/public/roadnet.json` | 前端 `fetch` | 同上（同一份） |
+
+**`RoadNetGenerator` 的输出已改名为 `roadnet_grid.json`，不要再覆盖 `roadnet.json`。**
 //这个和群里的一样，大家参考这个开发！！！！

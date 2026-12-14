@@ -11,7 +11,7 @@ public class RoadNetGenerator {
     private static final double SPEED = 1.2;
 
     public static void main(String[] args) throws Exception {
-        try (PrintWriter w = new PrintWriter("roadnet.json", StandardCharsets.UTF_8)) {
+        try (PrintWriter w = new PrintWriter("roadnet_grid.json", StandardCharsets.UTF_8)) {
 
             w.println("{");
             w.println("  \"nodes\": [");
