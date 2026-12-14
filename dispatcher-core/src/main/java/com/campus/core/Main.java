@@ -1,5 +1,6 @@
 package com.campus.core;
 
+import com.campus.core.eval.FeasibilityChecker;
 import com.campus.core.eval.RouteEvaluator;
 import com.campus.core.eval.RouteResult;
 import com.campus.core.graph.Dijkstra;
@@ -8,6 +9,9 @@ import com.campus.core.graph.Graph;
 import com.campus.core.io.ProblemReader;
 import com.campus.core.io.SolutionWriter;
 import com.campus.core.model.Action;
+import com.campus.core.model.Edge;
+import com.campus.core.model.Metrics;
+import com.campus.core.model.Node;
 import com.campus.core.model.Problem;
 import com.campus.core.model.Settings;
 import com.campus.core.model.Solution;
@@ -24,6 +28,7 @@ public class Main {
         testDistanceMatrix();
         testRouteEvaluator();
         testEndToEnd();
+        testFeasibilityChecker();
     }
 
     /** 测试 1：Dijkstra —— 绕路比直达更短 */
@@ -31,9 +36,9 @@ public class Main {
         System.out.println("=== 测试 1: Dijkstra ===");
 
         Graph g = new Graph();
-        g.addUndirectedEdge(0, 1, 100, 1);   // 直达很贵
+        g.addUndirectedEdge(0, 1, 100, 1);
         g.addUndirectedEdge(0, 2, 10, 1);
-        g.addUndirectedEdge(2, 1, 10, 1);    // 绕一下只花 20
+        g.addUndirectedEdge(2, 1, 10, 1);
 
         int d = new Dijkstra(g).shortestDistance(0, 1);
         System.out.println("0→1 = " + d + "（期望 20）");
@@ -96,5 +101,36 @@ public class Main {
 
         new SolutionWriter().write(solution, "solution.json");
         System.out.println("已写入 solution.json");
+    }
+
+    /** 测试 5：FeasibilityChecker —— 空解应该报出所有漏单 */
+    private static void testFeasibilityChecker() throws Exception {
+        System.out.println("=== 测试 5: FeasibilityChecker ===");
+
+        Problem problem = new ProblemReader().read("problem.json");
+
+        Graph g = new Graph();
+        for (Edge e : problem.getNetwork().getEdges()) {
+            g.addUndirectedEdge(e.getFrom(), e.getTo(), e.getDist(), e.getTime());
+        }
+
+        int maxId = 0;
+        for (Node n : problem.getNetwork().getNodes()) {
+            maxId = Math.max(maxId, n.getId());
+        }
+        DistanceMatrix dm = new DistanceMatrix(g, maxId);
+
+        FeasibilityChecker checker = new FeasibilityChecker(
+                dm, problem.getSettings(), problem.getTasks(),
+                problem.getVehicles(), 480);
+
+        // 空解：一条路线都没有
+        Solution empty = new Solution(true, List.of(), new Metrics(0, 0, 0));
+        List<String> errs = checker.check(empty);
+
+        System.out.println("违规数: " + errs.size() + "（期望 40 = 20 单 × 取送各 1 条）");
+        for (int i = 0; i < Math.min(4, errs.size()); i++) {
+            System.out.println("  " + errs.get(i));
+        }
     }
 }
