@@ -7,28 +7,28 @@
 
 ## 一、problem.json（输入：这道题问什么）
 
-单位约定：时间 = 分钟（0:00 起），距离 = 格（格距 12）
+单位约定：时间 = 秒（0:00 起），距离 = 米
 方向约定：`edges` 是无向边，`0→1` 和 `1→0` 都通、距离相同
 
 ```jsonc
 {
   // 全局设置：一次算例里所有车共用的参数
   "settings": {
-    "serviceTime": 2,      // 每停一站（取件或送件）花几分钟，不计入行驶时间
-    "batteryRange": 800    // 满电能跑多少个距离单位。电量 100% = 800
+    "serviceTime": 120,    // 每停一站（取件或送件）花几秒（120 秒 = 2 分钟），不计入行驶时间
+    "batteryRange": 800    // 满电能跑多少米。电量 100% = 800 米
                            // 判断"电够不够"：剩余电量% × 800 ≥ 还要跑的距离
   },
 
   // 路网：车能在哪里跑
   "network": {
     "nodes": [
-      // id = 节点编号；x/y = 平面坐标，x 向右、y 向上
-      // 节点类型这一版不分（路口/楼门/充电桩都一样），充电桩在 stations 里单独标
+      // id = 节点编号；x/y = 平面坐标，x 向右、y 向上（单位：米）
+      // 节点类型这一版不分（路口/楼门/充电站都一样），充电桩在 stations 里单独标
       { "id": 0, "x": 0,  "y": 0 },
       { "id": 1, "x": 12, "y": 0 }
     ],
     "edges": [
-      // from/to = 两端节点；dist = 距离；time = 开车要几分钟
+      // from/to = 两端节点；dist = 距离（米）；time = 开车要几秒
       // 无向：只写一条，两个方向都能走
       { "from": 0, "to": 1, "dist": 12, "time": 10 }
     ]
@@ -51,7 +51,7 @@
       "pickup": 12,      // 取件节点 id
       "delivery": 30,    // 送件节点 id
       "weight": 3,       // 重量，占用车的 capacity
-      "due": 720         // 最晚送达时间（分钟）。720 = 12:00
+      "due": 43200       // 最晚送达时间（秒）。43200 = 12:00
                          // 注意：due 太小会导致大量订单不可行
     }
   ],
@@ -61,6 +61,13 @@
     { "id": 1, "node": 12 }
   ]
 }
+```
+
+---
+
+## 二、solution.json（输出：这道题的答案）
+
+```jsonc
 {
   "feasible": true,        // 有没有解。false 时 routes 为空，metrics 里说明原因
   "routes": [
@@ -72,7 +79,7 @@
           "node": 12,         // 停在哪个节点
           "action": "pickup", // pickup=取件 / delivery=送件 / charge=充电（预留）
           "taskId": 1,        // 对应哪个订单（charge 时为 null）
-          "arrive": 512       // 计划到达时间（分钟）。512 = 8:32
+          "arrive": 30720     // 计划到达时间（秒）。30720 = 8:32
                               // 这里填的是"到达时刻"，不是"停了多久"
         },
         {
@@ -80,17 +87,19 @@
           "node": 30,
           "action": "delivery",
           "taskId": 1,
-          "arrive": 560
+          "arrive": 33600
         }
       ],
-      "totalDistance": 84   // 这台车总共跑了多少
+      "totalDistance": 84   // 这台车总共跑了多少（米）
     }
   ],
   "metrics": {
-    "totalDistance": 420,   // 所有车加起来
+    "totalDistance": 420,   // 所有车加起来（米）
     "lateCount": 2,         // 超过 due 才送达的订单数
     "solveTimeMs": 180      // 算这一题花了多少毫秒
   }
+}
+```
 
 ---
 
@@ -127,9 +136,9 @@
 **无向边：只存一条，两个方向都通。**
 
 **和 problem.json 的 network 的区别：**
-- `problem.json` 里是 50 个点的**网格**，单位是"格 / 分钟"
-- 这里 72 个点的**校园图**，单位是"米 / 秒"（按 1.2 m/s 算的）
-- 算法现在只用 `problem.json` 里的网格
+- `problem.json` 里是 50 个点的**网格**，单位是"米 / 秒"
+- 这里 72 个点的**校园图**，单位也是"米 / 秒"（按 1.2 m/s 算的）
+- 两张图节点数不同，**算法现在只用 `problem.json` 里的网格**
 
 ---
 
@@ -137,9 +146,8 @@
 
 | 文件 | 谁用 | 内容 |
 |---|---|---|
-| `problem.json` 里的 `network` | 算法 | 50 点网格，格/分钟 |
+| `problem.json` 里的 `network` | 算法 | 50 点网格，米/秒 |
 | 根目录 `roadnet.json` | 前端渲染 | 72 点校园，米/秒 |
 | `frontend/public/roadnet.json` | 前端 `fetch` | 同上（同一份） |
 
-**`RoadNetGenerator` 的输出已改名为 `roadnet_grid.json`，不要再覆盖 `roadnet.json`。**
-//这个和群里的一样，大家参考这个开发！！！！
+**`RoadNetGenerator` 的输出已改名为 `roadnet_grid.json`，不要再覆盖 `roadnet.json`,请大家查看后在开发**

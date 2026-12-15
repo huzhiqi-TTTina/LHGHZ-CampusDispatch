@@ -7,7 +7,7 @@ public class Stop {
     private final int node;       // 停在哪个节点
     private final Action action;  // 取件 / 送件 / 充电
     private final Integer taskId; // 对应哪个订单；charge 时为 null
-    private final int arrive;     // 计划到达时刻（分钟）
+    private final int arrive;     // 计划到达时刻（秒）
 
     public Stop(int seq, int node, Action action, Integer taskId, int arrive) {
         this.seq = seq;
@@ -25,6 +25,6 @@ public class Stop {
 
     @Override
     public String toString() {
-        return seq + ". " + action + " @node" + node + " (" + arrive + "min)";
+        return seq + ". " + action + " @node" + node + " (" + arrive + "s)";
     }
 }

@@ -1,5 +1,5 @@
 {
-  "settings": { "serviceTime": 2, "batteryRange": 800 },
+  "settings": { "serviceTime": 120, "batteryRange": 800 },
   "network": {
     "nodes": [
       { "id": 0, "x": 0, "y": 0 },
@@ -149,26 +149,26 @@
     { "id": 5, "startNode": 24, "capacity": 20, "battery": 100 }
   ],
   "tasks": [
-    { "id": 1, "pickup": 30, "delivery": 13, "weight": 4, "due": 694 },
-    { "id": 2, "pickup": 20, "delivery": 25, "weight": 1, "due": 688 },
-    { "id": 3, "pickup": 19, "delivery": 43, "weight": 3, "due": 752 },
-    { "id": 4, "pickup": 26, "delivery": 42, "weight": 2, "due": 692 },
-    { "id": 5, "pickup": 6, "delivery": 20, "weight": 4, "due": 769 },
-    { "id": 6, "pickup": 0, "delivery": 13, "weight": 2, "due": 673 },
-    { "id": 7, "pickup": 43, "delivery": 41, "weight": 1, "due": 678 },
-    { "id": 8, "pickup": 37, "delivery": 46, "weight": 1, "due": 776 },
-    { "id": 9, "pickup": 30, "delivery": 35, "weight": 3, "due": 817 },
-    { "id": 10, "pickup": 12, "delivery": 43, "weight": 4, "due": 724 },
-    { "id": 11, "pickup": 29, "delivery": 15, "weight": 4, "due": 747 },
-    { "id": 12, "pickup": 25, "delivery": 34, "weight": 3, "due": 775 },
-    { "id": 13, "pickup": 7, "delivery": 43, "weight": 4, "due": 820 },
-    { "id": 14, "pickup": 8, "delivery": 6, "weight": 1, "due": 690 },
-    { "id": 15, "pickup": 13, "delivery": 9, "weight": 2, "due": 733 },
-    { "id": 16, "pickup": 47, "delivery": 19, "weight": 3, "due": 771 },
-    { "id": 17, "pickup": 44, "delivery": 48, "weight": 5, "due": 715 },
-    { "id": 18, "pickup": 49, "delivery": 40, "weight": 2, "due": 703 },
-    { "id": 19, "pickup": 29, "delivery": 23, "weight": 4, "due": 746 },
-    { "id": 20, "pickup": 10, "delivery": 25, "weight": 4, "due": 780 }
+    { "id": 1, "pickup": 30, "delivery": 13, "weight": 4, "due": 39334 },
+    { "id": 2, "pickup": 20, "delivery": 25, "weight": 1, "due": 46168 },
+    { "id": 3, "pickup": 19, "delivery": 43, "weight": 3, "due": 41192 },
+    { "id": 4, "pickup": 26, "delivery": 42, "weight": 2, "due": 36092 },
+    { "id": 5, "pickup": 6, "delivery": 20, "weight": 4, "due": 45889 },
+    { "id": 6, "pickup": 0, "delivery": 13, "weight": 2, "due": 38953 },
+    { "id": 7, "pickup": 43, "delivery": 41, "weight": 1, "due": 37878 },
+    { "id": 8, "pickup": 37, "delivery": 46, "weight": 1, "due": 41576 },
+    { "id": 9, "pickup": 30, "delivery": 35, "weight": 3, "due": 36577 },
+    { "id": 10, "pickup": 12, "delivery": 43, "weight": 4, "due": 44404 },
+    { "id": 11, "pickup": 29, "delivery": 15, "weight": 4, "due": 37587 },
+    { "id": 12, "pickup": 25, "delivery": 34, "weight": 3, "due": 45355 },
+    { "id": 13, "pickup": 7, "delivery": 43, "weight": 4, "due": 42520 },
+    { "id": 14, "pickup": 8, "delivery": 6, "weight": 1, "due": 38430 },
+    { "id": 15, "pickup": 13, "delivery": 9, "weight": 2, "due": 45673 },
+    { "id": 16, "pickup": 47, "delivery": 19, "weight": 3, "due": 42651 },
+    { "id": 17, "pickup": 44, "delivery": 48, "weight": 5, "due": 37015 },
+    { "id": 18, "pickup": 49, "delivery": 40, "weight": 2, "due": 41143 },
+    { "id": 19, "pickup": 29, "delivery": 23, "weight": 4, "due": 40646 },
+    { "id": 20, "pickup": 10, "delivery": 25, "weight": 4, "due": 46260 }
   ],
   "stations": [
     { "id": 1, "node": 7 },

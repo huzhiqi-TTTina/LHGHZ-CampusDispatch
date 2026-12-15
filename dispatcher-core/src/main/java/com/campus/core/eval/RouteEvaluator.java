@@ -18,7 +18,7 @@ import java.util.Map;
  */
 public class RouteEvaluator {
 
-    /** 车速：每单位时间跑多少距离 */
+    /** 车速（米/秒） */
     private static final double SPEED = 1.2;
 
     private final DistanceMatrix matrix;
@@ -37,7 +37,7 @@ public class RouteEvaluator {
 
     /**
      * @param stops      路线上要停的每一站（arrive 字段这里忽略）
-     * @param startTime  出发时刻（分钟）
+     * @param startTime  出发时刻（秒）
      * @param vehicle    哪台车
      */
     public RouteResult evaluate(List<Stop> stops, int startTime, Vehicle vehicle) {

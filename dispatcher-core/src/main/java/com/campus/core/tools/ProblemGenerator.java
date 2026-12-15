@@ -14,7 +14,8 @@ import java.util.Random;
 
 /**
  * 生成一份完整算例 problem.json。
- * 路网规则与 RoadNetGenerator 一致（10×5 网格，间距 12）。
+ * 路网规则与 RoadNetGenerator 一致（10×5 网格，间距 12 米）。
+ * 时间单位：秒；距离单位：米；速度 1.2 米/秒。
  * 随机种子固定，同样参数每次产出同样的文件，方便复现。
  */
 public class ProblemGenerator {
@@ -22,18 +23,18 @@ public class ProblemGenerator {
     // 路网参数（与 RoadNetGenerator 一致）
     private static final int COLS = 10;
     private static final int ROWS = 5;
-    private static final int GAP = 12;
-    private static final double SPEED = 1.2;
+    private static final int GAP = 12;           // 米
+    private static final double SPEED = 1.2;     // 米/秒
 
     // 算例参数
     private static final int VEHICLE_COUNT = 5;
     private static final int TASK_COUNT = 20;
-    private static final int SERVICE_TIME = 2;
-    private static final int BATTERY_RANGE = 800;
+    private static final int SERVICE_TIME = 120;     // 秒（= 2 分钟）
+    private static final int BATTERY_RANGE = 800;    // 米
 
-    private static final int DAY_START = 480;    // 8:00
-    private static final int DUE_SLACK = 120;    // 至少留 2 小时余量
-    private static final int DUE_RANDOM = 180;   // 再加 0~3 小时
+    private static final int DAY_START = 28800;      // 8:00（秒）
+    private static final int DUE_SLACK = 7200;       // 至少留 2 小时余量
+    private static final int DUE_RANDOM = 10800;     // 再加 0~3 小时
 
     private static final long SEED = 42L;
 

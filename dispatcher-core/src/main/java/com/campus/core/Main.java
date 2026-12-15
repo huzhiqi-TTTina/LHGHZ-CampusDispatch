@@ -72,8 +72,8 @@ public class Main {
         g.addUndirectedEdge(1, 3, 12, 10);
         DistanceMatrix dm = new DistanceMatrix(g, 3);
 
-        Settings settings = new Settings(2, 800);
-        Task task = new Task(1, 1, 3, 3, 510);
+        Settings settings = new Settings(120, 800);
+        Task task = new Task(1, 1, 3, 3, 30600);
 
         RouteEvaluator evaluator = new RouteEvaluator(dm, settings, List.of(task));
 
@@ -82,10 +82,10 @@ public class Main {
                 new Stop(2, 3, Action.DELIVERY, 1, 0));
 
         Vehicle vehicle = new Vehicle(1, 0, 20, 100);
-        RouteResult r = evaluator.evaluate(stops, 480, vehicle);
+        RouteResult r = evaluator.evaluate(stops, 28800, vehicle);
 
         System.out.println(r);
-        System.out.println("arrivals = " + r.getArrivals() + "（期望 [490, 502]）");
+        System.out.println("arrivals = " + r.getArrivals() + "（期望 [28810, 28940]）");
     }
 
     /** 测试 4：端到端 —— 读 problem.json → 求解 → 写 solution.json */
@@ -122,7 +122,7 @@ public class Main {
 
         FeasibilityChecker checker = new FeasibilityChecker(
                 dm, problem.getSettings(), problem.getTasks(),
-                problem.getVehicles(), 480);
+                problem.getVehicles(), 28800);
 
         // 空解：一条路线都没有
         Solution empty = new Solution(true, List.of(), new Metrics(0, 0, 0));

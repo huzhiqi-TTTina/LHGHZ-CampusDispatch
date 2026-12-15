@@ -7,8 +7,8 @@ public class RoadNetGenerator {
 
     private static final int COLS = 10;
     private static final int ROWS = 5;
-    private static final int GAP = 12;
-    private static final double SPEED = 1.2;
+    private static final int GAP = 12;           // 米
+    private static final double SPEED = 1.2;     // 米/秒
 
     public static void main(String[] args) throws Exception {
         try (PrintWriter w = new PrintWriter("roadnet_grid.json", StandardCharsets.UTF_8)) {
@@ -60,6 +60,6 @@ public class RoadNetGenerator {
 
             w.println("}");
         }
-        System.out.println("roadnet.json 生成完成");
+        System.out.println("roadnet_grid.json 生成完成");
     }
 }
